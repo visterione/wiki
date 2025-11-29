@@ -1,0 +1,16 @@
+[
+  {
+    "id": "card-1764055497274",
+    "fullName": "Величко Виталий Андреевич",
+    "specialty": "Анестизиология",
+    "patientAge": "1",
+    "experience": "1",
+    "internalPhone": "1",
+    "mobilePhone": "11",
+    "userId": "1082",
+    "additionalInfo": "1111",
+    "trafficLights": [
+      "A"
+    ]
+  }
+]

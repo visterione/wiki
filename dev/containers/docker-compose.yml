@@ -1,0 +1,87 @@
+# -- DEV DOCKER-COMPOSE --
+# -- DO NOT USE IN PRODUCTION! --
+
+version: "3"
+services:
+  db:
+    container_name: wiki-db
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: wiki
+      POSTGRES_PASSWORD: wikijsrocks
+      POSTGRES_USER: wikijs
+    logging:
+      driver: "none"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "15432:5432"
+
+  adminer:
+    container_name: wiki-adminer
+    image: adminer:latest
+    logging:
+      driver: "none"
+    ports:
+      - "3001:8080"
+
+  wiki:
+    container_name: wiki-app
+    build:
+      context: ../..
+      dockerfile: dev/containers/Dockerfile
+    depends_on:
+      - db
+      - proxy
+    ports:
+      - "3000:3000"
+    environment:
+      DB_TYPE: postgres
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: wikijs
+      DB_PASS: wikijsrocks
+      DB_NAME: wiki
+      SEARCH_ENGINE: elasticsearch
+      SEARCH_ELASTICSEARCH_HOST: http://elasticsearch:9200
+      SEARCH_ELASTICSEARCH_INDEX: wiki
+    volumes:
+      - ../..:/wiki
+      - /wiki/node_modules
+      - /wiki/.git
+
+  proxy:
+    container_name: wiki-proxy
+    build:
+      context: ../../proxy
+      dockerfile: Dockerfile
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=development
+      - API_KEY=${API_KEY:-c58544bba9e867e1adea5743c418c5fa}
+    restart: unless-stopped
+
+  # === Новый сервис для карты ===
+  map-api:
+    container_name: wiki-map-api
+    build: ../../map-api
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - DB_HOST=db          # подключаемся к тому же postgres
+      - DB_PORT=5432
+      - DB_USER=wikijs
+      - DB_PASS=wikijsrocks
+      - DB_NAME=wiki
+      - UPLOAD_DIR=uploads
+    volumes:
+      - ./map-api/uploads:/usr/src/app/uploads
+    depends_on:
+      - db
+    restart: unless-stopped
+
+volumes:
+  db-data:
+  es-data:

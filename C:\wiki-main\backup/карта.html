@@ -1,0 +1,58 @@
+<!--
+title: Карта
+description: 
+published: true
+date: 2025-11-27T05:56:07.276Z
+tags: 
+editor: code
+dateCreated: 2025-10-09T08:30:29.530Z
+-->
+
+<div id="map"></div>
+<!-- Модалка создания метки -->
+<div id="markerModal" class="marker-modal hidden">
+  <div class="marker-modal-content">
+    <h3>Добавить метку</h3>
+    <input type="text" id="markerTitle" placeholder="Название" />
+    <textarea id="markerDesc" placeholder="Описание"></textarea>
+    <label>Цвет:</label>
+    <div id="colorPicker" class="color-picker">
+<button data-color="#ff4d4d" class="color-btn"></button>
+<button data-color="#ff80ab" class="color-btn"></button>
+<button data-color="#ff6f00" class="color-btn"></button>
+<button data-color="#ffa726" class="color-btn"></button>
+<button data-color="#ffd54f" class="color-btn"></button>
+<button data-color="#f4d03f" class="color-btn"></button>
+<button data-color="#cddc39" class="color-btn"></button>
+<button data-color="#8bc34a" class="color-btn"></button>
+<button data-color="#00bfa5" class="color-btn"></button>
+<button data-color="#2ecc71" class="color-btn"></button>
+<button data-color="#1abc9c" class="color-btn"></button>
+<button data-color="#4a90e2" class="color-btn"></button>
+<button data-color="#3498db" class="color-btn"></button>
+<button data-color="#34495e" class="color-btn"></button>
+<button data-color="#7e57c2" class="color-btn"></button>
+<button data-color="#ba68c8" class="color-btn"></button>
+<button data-color="#8e44ad" class="color-btn"></button>
+<button data-color="#7f5b3a" class="color-btn"></button>
+<button data-color="#555555" class="color-btn"></button>
+<button data-color="#9e9e9e" class="color-btn"></button>
+    </div>
+    <input type="file" id="markerFiles" multiple accept="image/*,video/*" />
+    <div id="previewContainer"></div>
+    <div class="modal-actions">
+      <button id="markerSave" class="btn-primary">Сохранить</button>
+      <button id="markerCancel" class="btn-secondary">Отмена</button>
+    </div>
+  </div>
+</div>
+<!-- Боковая панель -->
+<div id="markerSidebar" class="marker-sidebar hidden">
+  <button id="sidebarClose" class="sidebar-close">&times;</button>
+  <div id="sidebarContent"></div>
+</div>
+<!-- Модальное окно просмотра медиа -->
+<div id="mediaModal" class="media-modal hidden">
+  <span id="mediaClose">&times;</span>
+  <div id="mediaContainer"></div>
+</div>

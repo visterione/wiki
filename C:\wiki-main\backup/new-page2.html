@@ -1,0 +1,47 @@
+<!--
+title: Untitled Page2
+description: 
+published: true
+date: 2025-11-28T07:11:16.380Z
+tags: 
+editor: code
+dateCreated: 2025-11-28T06:48:38.077Z
+-->
+
+<!-- ============================================
+     НАСТРОЙКА СПЕЦИАЛЬНОСТИ
+     Измените значения в data-атрибутах
+     ============================================ -->
+<div id="pageConfig" 
+     data-profession-id="1" 
+     data-profession-name="Отоларингология"
+     style="display: none;">
+</div>
+<!-- ============================================ -->
+
+<div class="doctors-container">
+  <div class="page-header">
+    <h1 class="page-title" id="pageTitle">Врачи</h1>
+    <p class="page-subtitle" id="pageSubtitle">Специалисты нашей клиники</p>
+  </div>
+  
+  <div class="filters">
+    <span class="filter-label">Показать:</span>
+    <select class="filter-select" id="dayFilter">
+      <option value="all">Все дни</option>
+      <option value="0">Понедельник</option>
+      <option value="1">Вторник</option>
+      <option value="2">Среда</option>
+      <option value="3">Четверг</option>
+      <option value="4">Пятница</option>
+      <option value="5">Суббота</option>
+      <option value="6">Воскресенье</option>
+    </select>
+  </div>
+  
+  <div id="loading" class="loading" style="display: none;">
+    ⏳ Загрузка списка врачей...
+  </div>
+  
+  <div id="doctorsContainer"></div>
+</div>

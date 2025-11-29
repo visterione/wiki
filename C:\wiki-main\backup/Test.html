@@ -1,0 +1,36 @@
+<!--
+title: Test
+description: 
+published: true
+date: 2025-10-24T08:49:50.243Z
+tags: 
+editor: code
+dateCreated: 2025-10-24T05:47:54.563Z
+-->
+
+<div class="doctor-search-container">
+  <h2 class="doctor-search-title">🔍 Поиск врача</h2>
+
+  <form id="doctor-search-form" class="doctor-search-form">
+    <input 
+      type="text" 
+      id="search-name" 
+      placeholder="Введите ФИО врача..." 
+      class="doctor-search-input"
+    />
+
+    <select id="clinic-select" class="doctor-search-select">
+      <option value="">Все клиники</option>
+    </select>
+
+    <select id="profession-select" class="doctor-search-select">
+      <option value="">Все специальности</option>
+    </select>
+
+    <button type="submit" class="doctor-search-button">Найти</button>
+  </form>
+
+  <div id="doctor-search-results" class="doctor-search-results">
+    <div class="doctor-search-placeholder">Введите параметры и нажмите «Найти»</div>
+  </div>
+</div>

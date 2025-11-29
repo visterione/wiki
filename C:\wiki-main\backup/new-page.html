@@ -1,0 +1,99 @@
+<!--
+title: Untitled Page
+description: 
+published: true
+date: 2025-11-28T08:02:48.693Z
+tags: 
+editor: code
+dateCreated: 2025-11-25T06:54:35.791Z
+-->
+
+<div class="container">
+  <div class="header">
+    <h1>📋 Управление карточками врачей</h1>
+    <button class="btn btn-primary" id="createCardBtn">+ Создать карточку</button>
+  </div>
+  
+  <div id="loading" class="loading" style="display: none;">
+    ⏳ Загрузка...
+  </div>
+  
+  <div id="cardsContainer" class="cards-grid"></div>
+</div>
+
+<!-- Модальное окно -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modalTitle">Создать карточку</h2>
+      <button class="close-btn" id="closeModalBtn">×</button>
+    </div>
+    
+    <form id="cardForm">
+      <div class="form-group">
+        <label class="form-label">ID врача *</label>
+        <div class="autocomplete-container">
+          <input 
+            type="text" 
+            id="userIdInput" 
+            class="form-input" 
+            placeholder="Введите ID или начните вводить ФИО для поиска"
+            required
+          >
+          <div id="autocompleteResults" class="autocomplete-results"></div>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">ФИО *</label>
+        <input type="text" id="nameInput" class="form-input" placeholder="Иванов Иван Иванович" required>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Специальности</label>
+        <input type="text" id="professionTitlesInput" class="form-input" placeholder="Автозаполнится при выборе врача" readonly>
+        <input type="hidden" id="professionsInput">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Возраст пациентов</label>
+        <input type="text" id="ageRangeInput" class="form-input" placeholder="0+" value="0+">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Стаж работы</label>
+        <input type="text" id="experienceInput" class="form-input" placeholder="20 лет, В/К">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Внутренний номер</label>
+        <input type="text" id="internalNumberInput" class="form-input" placeholder="#214">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Мобильный телефон</label>
+        <input type="tel" id="mobileNumberInput" class="form-input" placeholder="8 918 368 58 07">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Ссылка на профиль</label>
+        <input type="url" id="profileUrlInput" class="form-input" placeholder="https://medcentralfa.ru/experts/...">
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Описание услуг</label>
+        <textarea id="descriptionInput" class="form-textarea" placeholder="Приемы по 20 мин – 3000 р / 2500 р..."></textarea>
+      </div>
+      
+      <div class="form-group">
+        <label class="form-label">Дополнительные заметки</label>
+        <textarea id="notesInput" class="form-textarea" placeholder="Нет: Пластика носовой перегородки, фониатр..."></textarea>
+      </div>
+      
+      <div class="form-actions">
+        <button type="submit" class="btn btn-primary" style="flex: 1;">Сохранить</button>
+        <button type="button" class="btn btn-secondary" id="cancelModalBtn">Отмена</button>
+      </div>
+    </form>
+  </div>
+</div>
